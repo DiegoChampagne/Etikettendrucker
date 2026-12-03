@@ -1,0 +1,25 @@
+# Etikettendrucker – Docker-Compose fuer TrueNAS SCALE
+# (Apps -> Discover Apps -> ⋮ -> "Install via YAML")
+#
+# Vorher das Image einmal bauen (TrueNAS-Shell, siehe INSTALL-TRUENAS.md):
+#     cd /mnt/POOL/apps/etikettendrucker/programm
+#     docker build -t etikettendrucker:latest -f docker/Dockerfile .
+#
+# POOL bzw. den Pfad unten an euer Dataset anpassen.
+
+services:
+  etikettendrucker:
+    image: etikettendrucker:latest
+    pull_policy: never          # lokal gebautes Image verwenden
+    container_name: etikettendrucker
+    restart: unless-stopped
+    ports:
+      - "8081:8081"             # Raum A
+      - "8082:8082"             # Raum B
+    volumes:
+      - /mnt/POOL/apps/etikettendrucker/data:/data
+    environment:
+      TZ: Europe/Berlin
+      # Optional: Lehrpersonen-Passwort hier setzen statt in config.json
+      # ETIKETTEN_TEACHER_PASSWORD: "bitte-aendern"
+    shm_size: "256m"

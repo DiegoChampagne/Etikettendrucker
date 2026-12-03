@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Etikett – Druckausgabe</title>
+<link rel="stylesheet" href="/static/style.css">
+<style>
+  /* Nur fuer die serverseitige PDF-Erzeugung (printing.py). Die Seite hat
+     exakt die Groesse des physischen Etiketts; das Etikett-Layout wird in
+     den vom DYMO-Treiber bedruckbaren Bereich gelegt (ggf. gedreht). */
+  html, body { margin: 0; padding: 0; background: #fff; }
+  #page { position: relative; overflow: hidden; background: #fff; }
+  #page .label {
+    position: absolute;
+    box-shadow: none;
+    transform-origin: 0 0;
+  }
+  #page .f-input { border-bottom: none !important; }
+  /* style.css blendet beim Browserdruck alles ausser #printArea aus – das
+     gilt hier nicht, die ganze Seite ist das Etikett. */
+  @media print {
+    body * { visibility: visible !important; }
+    #page .label { box-shadow: none !important; margin: 0 !important; }
+  }
+</style>
+<script src="/static/label.js"></script>
+</head>
+<body>
+<div id="page"></div>
+<script>
+  window.__renderDone = false;
+
+  window.renderForPrint = async function ({ data, config, placement }) {
+    const p = placement;
+    const pageStyle = document.createElement("style");
+    pageStyle.textContent = `@page { size: ${p.paper_w_mm}mm ${p.paper_h_mm}mm; margin: 0; }`;
+    document.head.appendChild(pageStyle);
+
+    Etikett.applyLabelVars(config);
+    const page = document.getElementById("page");
+    page.style.width = p.paper_w_mm + "mm";
+    page.style.height = p.paper_h_mm + "mm";
+
+    const label = Etikett.buildStaticLabel(data, config);
+    label.style.left = p.left_mm + "mm";
+    label.style.top = p.top_mm + "mm";
+    // Drehung um die linke obere Ecke, danach zurueck in den sichtbaren Bereich
+    let t = `scale(${p.scale})`;
+    if (p.rotation === 90) t += ` translate(${p.design_h_mm}mm, 0) rotate(90deg)`;
+    if (p.rotation === 270) t += ` translate(0, ${p.design_w_mm}mm) rotate(270deg)`;
+    label.style.transform = t;
+    page.appendChild(label);
+
+    // Warten, bis Logo und Schrift geladen sind
+    const imgs = Array.from(page.querySelectorAll("img"));
+    await Promise.all(imgs.map((img) => (img.decode ? img.decode().catch(() => {}) : Promise.resolve())));
+    if (document.fonts && document.fonts.ready) await document.fonts.ready;
+    window.__renderDone = true;
+  };
+</script>
+</body>
+</html>

@@ -1,0 +1,8 @@
+# Laufzeitdaten (Vorlagen, Raum-Einstellungen) – gehoeren nicht ins Repository
+data/
+# Python
+venv/
+__pycache__/
+*.pyc
+# Pakete
+*.zip

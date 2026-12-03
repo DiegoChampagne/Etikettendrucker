@@ -1,0 +1,71 @@
+{
+  "stations": [
+    {
+      "id": "lokal",
+      "name": "",
+      "port": 5000,
+      "print_mode": "browser"
+    }
+  ],
+  "host": "127.0.0.1",
+  "label_profiles": [
+    {
+      "id": "gross_4x6",
+      "name": "Groß – 4″ × 6″ (Versandetikett, Querformat)",
+      "width_mm": 152.4,
+      "height_mm": 101.6,
+      "media": "w296h452",
+      "media_hint": "DYMO 1744907 / S0904980 (4 in x 6 in); laeuft hochkant durch den Drucker, Layout wird beim Druck um 90 Grad gedreht",
+      "print_rotation": 90,
+      "bestandteile_rows_default": 6,
+      "bestandteile_rows_recommended_max": 12,
+      "layout": {
+        "columns": "60% 40%",
+        "padding_mm": 4,
+        "column_gap_mm": 4,
+        "field_gap_mm": 2.5,
+        "font_pt": 12,
+        "rows_font_pt": 12,
+        "address_font_pt": 8,
+        "logo_mm": 14,
+        "menge_col_mm": 20,
+        "row_gap_mm": 0.8,
+        "add_row_font_pt": 8,
+        "scale": 1.6
+      }
+    },
+    {
+      "id": "klein_36x89",
+      "name": "Klein – 36 × 89 mm (Adressetikett, Querformat)",
+      "width_mm": 89,
+      "height_mm": 36,
+      "media": "w102h252.1",
+      "media_hint": "DYMO 99012 (36 x 89 mm); laeuft hochkant durch den Drucker, Layout wird beim Druck um 90 Grad gedreht",
+      "print_rotation": 90,
+      "bestandteile_rows_default": 3,
+      "bestandteile_rows_recommended_max": 6,
+      "layout": {
+        "columns": "60% 40%",
+        "padding_mm": 2,
+        "column_gap_mm": 2.5,
+        "field_gap_mm": 1,
+        "font_pt": 6,
+        "rows_font_pt": 6,
+        "address_font_pt": 4,
+        "logo_mm": 7,
+        "menge_col_mm": 10,
+        "row_gap_mm": 0.3,
+        "add_row_font_pt": 4,
+        "scale": 3.0
+      }
+    }
+  ],
+  "school_address_lines": [
+    "BS 06 Apotheke",
+    "Ladenbeker Furtweg 151",
+    "21033 Hamburg",
+    "Tel: 555 161 161"
+  ],
+  "teacher_password": "lehrkraft2026",
+  "teacher_idle_timeout_minutes": 15
+}

@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Etikettendrucker – PTA-Schule</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-title">Etikettendrucker</div>
+  <div class="topbar-station hidden" id="stationBadge"></div>
+  <div class="topbar-status" id="statusText"></div>
+  <button class="lock-btn" id="lockBtn" title="Lehrpersonen-Modus">🔒 Lehrpersonen-Modus</button>
+</header>
+
+<main class="workspace">
+  <div class="notice-bar hidden" id="noticeBar"></div>
+
+  <!-- Schueler-Ansicht: Etikett direkt zum Ausfuellen -->
+  <section id="studentView" class="view">
+    <div class="label-stage">
+      <div class="label-scale-wrap">
+      <div class="label" id="label">
+        <div class="label-left">
+          <div class="field-row">
+            <input type="text" class="f-input" id="f_patientName" autocomplete="off" spellcheck="false">
+          </div>
+          <div class="name-divider"></div>
+          <div class="field-row freitext-row grow">
+            <textarea class="f-input f-textarea" id="f_abgabehinweise" autocomplete="off" spellcheck="false" rows="4"></textarea>
+          </div>
+          <div class="address-row">
+            <div class="address-logo" id="addressLogo"></div>
+            <div class="address-block" id="addressBlock"></div>
+          </div>
+        </div>
+        <div class="label-right">
+          <div class="field-row">
+            <input type="text" class="f-input f-ueberschrift" id="f_ueberschrift" autocomplete="off" spellcheck="false">
+          </div>
+          <div class="bestandteile-list" id="bestandteileList"></div>
+          <button type="button" class="add-row-btn" id="addRowBtn">+ Zeile</button>
+          <div class="field-row freitext-row grow">
+            <textarea class="f-input f-textarea" id="f_freitextUnten" autocomplete="off" spellcheck="false" rows="2"></textarea>
+          </div>
+        </div>
+      </div>
+      </div>
+    </div>
+
+    <div class="actions">
+      <button class="print-btn" id="openPreviewBtn">Etikett drucken</button>
+    </div>
+  </section>
+
+  <!-- Lehrpersonen-Ansicht: Vorlagenverwaltung -->
+  <section id="teacherView" class="view hidden">
+    <div class="teacher-panel">
+      <div class="teacher-panel-header">
+        <h2>Vorlagenverwaltung <span id="teacherStationName" class="hint-text"></span></h2>
+        <button class="secondary-btn" id="logoutBtn">Lehrpersonen-Modus verlassen</button>
+      </div>
+
+      <div class="teacher-columns">
+        <div class="template-list-col">
+          <h3>Gespeicherte Vorlagen</h3>
+          <ul id="templateList" class="template-list"></ul>
+          <button class="secondary-btn" id="newTemplateBtn">+ Neue Vorlage</button>
+
+          <h3 style="margin-top:24px;">Aktive Vorlage für Schüler:innen</h3>
+          <p class="hint-text">Diese Vorlage wird beim Start und nach jedem Drucken geladen. Gilt nur für <strong class="station-name-inline">diesen Raum</strong>.</p>
+          <select id="activeTemplateSelect"></select>
+
+          <h3 style="margin-top:24px;">Etikettengröße</h3>
+          <p class="hint-text">Muss zur Etikettenrolle passen, die im Drucker <strong class="station-name-inline">dieses Raums</strong> eingelegt ist.</p>
+          <select id="labelProfileSelect"></select>
+
+          <div class="printer-box hidden" id="printerBox">
+            <h3>Drucker</h3>
+            <button class="secondary-btn" id="printerStatusBtn">Druckerstatus prüfen</button>
+            <button class="secondary-btn" id="testPrintBtn">Testetikett drucken</button>
+            <div class="printer-status-out" id="printerStatusOut"></div>
+          </div>
+          <p class="hint-text" style="margin-top:24px;">Programmstand: <span id="versionText"></span></p>
+        </div>
+
+        <div class="template-editor-col">
+          <h3>Vorlage bearbeiten</h3>
+          <label class="editor-label">Name der Vorlage
+            <input type="text" id="editorTemplateName" placeholder="z. B. Salicylsäure-Zinkoxidschüttelmixtur">
+          </label>
+
+          <p class="hint-text">
+            Fülle die Felder aus, die vorausgefüllt sein sollen. Setze bei jedem
+            ausgefüllten Feld den Haken „gesperrt“, wenn die Schüler:innen es
+            nicht mehr ändern können sollen. Leere, ungesperrte Felder bleiben
+            für die Schüler:innen frei editierbar.
+          </p>
+
+          <div class="live-preview-stage">
+            <div class="preview-caption">Live-Vorschau des Etiketts</div>
+            <div id="editorPreview"></div>
+          </div>
+
+          <div class="editor-form">
+
+            <div class="editor-row">
+              <div class="editor-field-normal">
+                <label for="e_patientName">Name</label>
+                <input type="text" class="normal-input" id="e_patientName">
+              </div>
+              <label class="lock-toggle-normal"><input type="checkbox" id="l_patientName"> gesperrt</label>
+            </div>
+
+            <div class="editor-row">
+              <div class="editor-field-normal">
+                <label for="e_abgabehinweise">Abgabehinweise / Herstellungs- &amp; Verfallsdatum (Freitext)</label>
+                <textarea class="normal-input" id="e_abgabehinweise" rows="4"></textarea>
+              </div>
+              <label class="lock-toggle-normal"><input type="checkbox" id="l_abgabehinweise"> gesperrt</label>
+            </div>
+
+            <div class="editor-row">
+              <div class="editor-field-normal">
+                <label for="e_ueberschrift">Überschrift (rechte Spalte)</label>
+                <input type="text" class="normal-input" id="e_ueberschrift">
+              </div>
+              <label class="lock-toggle-normal"><input type="checkbox" id="l_ueberschrift"> gesperrt</label>
+            </div>
+
+            <div class="editor-field-normal">
+              <label>Bestandteile</label>
+              <div id="editorBestandteileList" class="editor-bestandteile-normal"></div>
+              <button type="button" class="secondary-btn" id="editorAddRowBtn">+ Zeile</button>
+            </div>
+
+            <div class="editor-row" style="margin-top:14px;">
+              <div class="editor-field-normal">
+                <label for="e_freitextUnten">Freitext (unten, ungeteilt)</label>
+                <textarea class="normal-input" id="e_freitextUnten" rows="2"></textarea>
+              </div>
+              <label class="lock-toggle-normal"><input type="checkbox" id="l_freitextUnten"> gesperrt</label>
+            </div>
+          </div>
+
+          <div class="editor-actions">
+            <button class="print-btn" id="saveTemplateBtn">Vorlage speichern</button>
+            <button class="danger-btn" id="deleteTemplateBtn">Vorlage löschen</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- Passwort-Modal -->
+<div class="modal-overlay hidden" id="loginModal">
+  <div class="modal">
+    <h3>Lehrpersonen-Modus</h3>
+    <p>Bitte Passwort eingeben:</p>
+    <input type="password" id="passwordInput" autocomplete="off">
+    <p class="error-text hidden" id="loginError">Falsches Passwort.</p>
+    <div class="modal-actions">
+      <button class="secondary-btn" id="cancelLoginBtn">Abbrechen</button>
+      <button class="print-btn" id="submitLoginBtn">Anmelden</button>
+    </div>
+  </div>
+</div>
+
+<!-- Druckvorschau-Modal -->
+<div class="modal-overlay hidden" id="previewModal">
+  <div class="modal preview-modal">
+    <h3>Etikett drucken?</h3>
+    <p>Bitte prüfen. Nach dem Drucken werden alle Eingaben unwiderruflich gelöscht.</p>
+    <div class="preview-stage" id="previewStage"></div>
+    <div class="modal-actions">
+      <button class="secondary-btn" id="cancelPrintBtn">Abbrechen</button>
+      <button class="print-btn" id="confirmPrintBtn">Jetzt drucken</button>
+    </div>
+  </div>
+</div>
+
+<!-- Rueckmeldung beim serverseitigen Druck -->
+<div class="modal-overlay hidden" id="statusModal">
+  <div class="modal status-modal">
+    <div class="spinner" id="statusSpinner"></div>
+    <div class="status-icon hidden" id="statusIcon"></div>
+    <p id="statusMessage">Etikett wird gedruckt …</p>
+    <div class="modal-actions">
+      <button class="print-btn hidden" id="statusOkBtn">OK</button>
+    </div>
+  </div>
+</div>
+
+<!-- Druck-Bereich (wird nur im @media print sichtbar) -->
+<div id="printArea"></div>
+
+<script src="/static/label.js"></script>
+<script src="/static/app.js"></script>
+</body>
+</html>

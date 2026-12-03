@@ -1,0 +1,4 @@
+# Zusaetzlich fuer den serverseitigen Druck (Container/NAS)
+-r requirements.txt
+playwright>=1.45,<2.0
+pycups>=2.0
