@@ -5,13 +5,18 @@ Bedient wird es im Browser, am **Tablet** oder am **PC**.
 
 Es gibt zwei Betriebsarten:
 
-1. **Auf dem Schul-NAS (TrueNAS), für die Tablets – empfohlen.** Das Programm
-   läuft als Container und druckt selbst über das Netzwerk auf den
-   LabelWriter 5XL. Jeder Raum hat eine eigene Adresse mit eigenem Drucker:
-   - Raum A: `http://NAS-IP:8081`
-   - Raum B: `http://NAS-IP:8082`
+1. **Im Schulnetz auf einem Server, für die Tablets – empfohlen.** Das
+   Programm druckt selbst über das Netzwerk auf den LabelWriter 5XL, auf dem
+   Tablet erscheint kein Druckdialog. Jeder Raum hat eine eigene Adresse mit
+   eigenem Drucker:
+   - Raum A: `http://SERVER-IP:8081`
+   - Raum B: `http://SERVER-IP:8082`
 
-   Die Einrichtung für die IT steht in **`INSTALL-TRUENAS.md`**.
+   Einrichtung für die IT:
+   - **`INSTALL-LXC.md`**: LXC-Container mit Ubuntu 24.04, vollautomatisch per
+     `install.sh` (Installation und Updates von GitHub). **Standardweg.**
+   - `INSTALL-DOCKER.md`: als Docker-Container (Alternative).
+   - `GITHUB.md`: Repository anlegen und pflegen.
 2. **Auf einem einzelnen PC (Windows/Linux).** Gedruckt wird dann über den
    normalen Druckdialog des Browsers, der Drucker muss am PC eingerichtet sein
    (siehe unten „Betrieb an einem einzelnen PC“).
@@ -63,7 +68,7 @@ Oben steht immer, in welchem Raum man sich gerade befindet.
   Beide Formate haben dieselbe Aufteilung. Weil die Rollen hochkant durch
   den Drucker laufen, wird das Etikett beim Druck um 90° gedreht: Auf der
   Rolle läuft die Schrift senkrecht.
-- **Drucker** (nur am NAS):
+- **Drucker** (nur bei Serverbetrieb):
   - *Druckerstatus prüfen* zeigt, ob der Drucker erreichbar ist und
     Etiketten erkennt. Verbraucht kein Etikett.
   - *Testetikett drucken* zeigt, ob Größe und Ausrichtung stimmen.
@@ -72,16 +77,19 @@ Oben steht immer, in welchem Raum man sich gerade befindet.
   einem Schüler-Tablet nicht offen. Trotzdem nach der Arbeit bitte
   „Lehrpersonen-Modus verlassen“ tippen.
 
-Standardpasswort: `lehrkraft2026` – **bitte ändern** (in `config.json`,
-siehe unten).
+Das Passwort legt die IT bei der Installation fest. Die LXC-Installation
+erzeugt sonst ein zufälliges Passwort. Am einzelnen PC gilt das
+Standardpasswort `lehrkraft2026`, **bitte ändern** (in `config.json`, siehe
+unten).
 
 ## Einstellungen (`config.json`)
 
-Am NAS liegt die Datei im Datenordner (`data/config.json`), am PC im
+Auf dem Server liegt die Datei unter `/var/lib/etikettendrucker/config.json`
+(LXC) bzw. im Datenordner `data/config.json` (Docker), am PC im
 Programmordner. Nach Änderungen das Programm bzw. die App neu starten.
 
 - `stations`: die Räume mit Name, Port und Drucker-IP. Details stehen in
-  `INSTALL-TRUENAS.md`.
+  `INSTALL-LXC.md`.
 - `school_address_lines`: die aufgedruckte Absenderadresse.
 - `teacher_password`: das Passwort für den Lehrpersonen-Modus. Es steht im
   Klartext in der Datei: eine einfache Zugangssperre für den Unterrichtsalltag,
@@ -125,7 +133,7 @@ installieren und dabei „Add python.exe to PATH“ anhaken.
 
 Unter Windows den Treiber über „DYMO Connect for Desktop“ installieren. Unter
 Linux bietet DYMO einen CUPS-Treiber an, der sich aber nicht ganz einfach
-einrichten lässt. Für Linux ist der NAS/Container-Betrieb deutlich bequemer:
+einrichten lässt. Für Linux ist der Serverbetrieb (LXC/Docker) deutlich bequemer:
 Dort ist der Treiber bereits fertig eingebaut.
 
 ## Bekannte Einschränkungen

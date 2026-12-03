@@ -220,9 +220,16 @@ info "CUPS laeuft"
 step "Daten und Konfiguration in $DATA_DIR"
 mkdir -p "$DATA_DIR"
 CONFIG="$DATA_DIR/config.json"
+NEW_PASSWORT=""
 if [ ! -f "$CONFIG" ]; then
     cp "$APP_DIR/config.docker.json" "$CONFIG"
     info "Neue config.json angelegt (Raum A: Drucker 192.168.5.223)"
+    if [ -z "$PASSWORT" ]; then
+        # Das Standardpasswort steht im (oeffentlichen) Repository – daher bei
+        # der Erstinstallation ein zufaelliges Passwort erzeugen.
+        PASSWORT="$(python3 -c "import secrets,string; a=string.ascii_lowercase+string.digits; a=a.translate(str.maketrans('','','l1o0')); print('-'.join(''.join(secrets.choice(a) for _ in range(4)) for _ in range(3)))")"
+        NEW_PASSWORT="$PASSWORT"
+    fi
 else
     info "Vorhandene config.json bleibt unveraendert"
 fi
@@ -238,7 +245,7 @@ PY
 fi
 chmod 600 "$CONFIG"
 if grep -q '"teacher_password": "lehrkraft2026"' "$CONFIG"; then
-    info "HINWEIS: Es gilt noch das Standardpasswort. Aendern mit:"
+    info "WARNUNG: Es gilt noch das (oeffentlich bekannte) Standardpasswort. Aendern mit:"
     info "         etikettendrucker-update --passwort NEUES-PASSWORT"
 fi
 
@@ -329,6 +336,11 @@ for st in cfg.get("stations", []):
     print(f"   {st.get('name', st['id']):<12} http://{sys.argv[2]}:{st['port']}   (Drucker: {host})")
 PY
 echo
+if [ -n "$NEW_PASSWORT" ]; then
+    echo " Lehrpersonen-Passwort (bitte notieren!):  $NEW_PASSWORT"
+    echo "    aendern: etikettendrucker-update --passwort NEUES-PASSWORT"
+    echo
+fi
 echo " Konfiguration:  $CONFIG"
 echo "                 (nach Aenderungen: systemctl restart $SERVICE)"
 echo " Aktualisieren:  etikettendrucker-update"

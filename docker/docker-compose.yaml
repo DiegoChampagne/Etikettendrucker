@@ -1,7 +1,7 @@
 # Etikettendrucker – Docker-Compose fuer TrueNAS SCALE
 # (Apps -> Discover Apps -> ⋮ -> "Install via YAML")
 #
-# Vorher das Image einmal bauen (TrueNAS-Shell, siehe INSTALL-TRUENAS.md):
+# Vorher das Image einmal bauen (TrueNAS-Shell, siehe INSTALL-DOCKER.md):
 #     cd /mnt/POOL/apps/etikettendrucker/programm
 #     docker build -t etikettendrucker:latest -f docker/Dockerfile .
 #

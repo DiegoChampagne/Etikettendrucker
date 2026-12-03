@@ -18,7 +18,7 @@ Mehrere Raeume laufen in EINEM Programm auf unterschiedlichen Ports
 gemeinsam; aktive Vorlage und Etikettengroesse werden pro Raum eingestellt.
 
 Start (PC):        python app.py
-Start (Container): siehe docker/ und INSTALL-TRUENAS.md
+Start (Container): siehe docker/ und INSTALL-DOCKER.md
 """
 
 import json

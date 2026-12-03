@@ -1,4 +1,4 @@
-# Etikettendrucker auf TrueNAS SCALE – Einrichtung für die IT
+# Etikettendrucker als Docker-Container (TrueNAS „Apps“) – Alternative zur LXC-Installation
 
 Diese Anleitung beschreibt, wie der Etikettendrucker als Container auf dem
 TrueNAS SCALE läuft, damit die Android-Tablets (Kiosk-Modus) im Browser
