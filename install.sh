@@ -7,8 +7,8 @@
 #  Erstinstallation (im Container, als root):
 #     cd /root
 #     wget -O install-etikettendrucker.sh \
-#       https://raw.githubusercontent.com/<OWNER>/etikettendrucker/main/install.sh
-#     bash install-etikettendrucker.sh https://github.com/<OWNER>/etikettendrucker.git
+#       https://raw.githubusercontent.com/DiegoChampagne/Etikettendrucker/main/install.sh
+#     bash install-etikettendrucker.sh https://github.com/DiegoChampagne/Etikettendrucker.git
 #
 #  Aktualisieren (neuester Stand von GitHub, Daten bleiben erhalten):
 #     etikettendrucker-update
@@ -35,6 +35,7 @@ VENV_DIR="${VENV_DIR:-/opt/etikettendrucker-venv}"
 BROWSERS_DIR="${BROWSERS_DIR:-/opt/etikettendrucker-browsers}"
 BRANCH="${BRANCH:-main}"
 REPO_URL="${REPO_URL:-}"
+DEFAULT_REPO_URL="https://github.com/DiegoChampagne/Etikettendrucker.git"
 PLAYWRIGHT_SPEC="${PLAYWRIGHT_SPEC:-playwright>=1.45,<2.0}"
 SERVICE="etikettendrucker"
 LOG="/var/log/etikettendrucker-install.log"
@@ -138,8 +139,9 @@ else
             REPO_URL="$(git -C "$SCRIPT_DIR" remote get-url origin 2>/dev/null || true)"
         fi
     fi
+    [ -n "$REPO_URL" ] || REPO_URL="$DEFAULT_REPO_URL"
     [ -n "$REPO_URL" ] || fail "Bitte die GitHub-Adresse angeben, z. B.:
-    bash $0 https://github.com/<OWNER>/etikettendrucker.git"
+    bash $0 https://github.com/DiegoChampagne/Etikettendrucker.git"
     info "Klone $REPO_URL (Branch $BRANCH)"
     git clone --quiet --branch "$BRANCH" "$REPO_URL" "$APP_DIR"
 fi

@@ -16,41 +16,38 @@ Programm laufen damit so: auf GitHub ändern, im Container
   (192.168.5.223) und das alte Standardpasswort `lehrkraft2026`. Die
   LXC-Installation ersetzt dieses Passwort automatisch durch ein zufälliges.
 - **Bitte einmal klären:** Darf das Schullogo (`static/logo.png`) öffentlich
-  auf GitHub liegen? Falls nicht, das Repository privat anlegen (siehe unten).
+  auf GitHub liegen? Falls nicht, das Repository auf privat stellen (siehe
+  unten) oder das Logo entfernen.
 
-## 1. Repository anlegen
+## 1. Repository
 
-1. Auf github.com anmelden. Am besten mit einem Schul- oder
-   Organisations-Account, damit nicht alles an einer Person hängt.
-2. **New repository**, Name `etikettendrucker`, Sichtbarkeit **Public**.
-   Wichtig: **keine** README, .gitignore oder Lizenz anlegen lassen
-   (das Repository muss leer sein).
+**https://github.com/DiegoChampagne/Etikettendrucker** (öffentlich, Branch
+`main`, angelegt mit einer MIT-Lizenz).
 
-## 2. Programm hochladen
+## 2. Programm hochladen (einmalig)
 
-Das gelieferte Zip enthält bereits ein fertiges Git-Repository (versteckter
-Ordner `.git`, Branch `main`). Auf einem Rechner mit Git:
+Das gelieferte Zip enthält ein fertiges Git-Repository (versteckter Ordner
+`.git`), das schon auf dem Stand von GitHub aufbaut. Es lässt sich deshalb
+direkt hochschieben, ohne etwas zu überschreiben. Auf einem Rechner mit Git:
 
 ```sh
 unzip Etikettendrucker.zip
 cd etikettendrucker
-git remote add origin https://github.com/<OWNER>/etikettendrucker.git
-git push -u origin main
+git push https://github.com/DiegoChampagne/Etikettendrucker.git main
 ```
 
-Beim `git push` fragt GitHub nach Benutzername und einem **Personal Access
-Token** als Passwort (GitHub → Settings → Developer settings → Personal access
-tokens). Alternativ geht es mit GitHub Desktop oder einem SSH-Schlüssel.
+Beim `git push` fragt GitHub nach dem Benutzernamen (`DiegoChampagne`) und
+einem **Personal Access Token** als Passwort (GitHub → Settings → Developer
+settings → Personal access tokens). Alternativ geht es mit GitHub Desktop:
+Ordner hinzufügen („Add local repository“) und „Push origin“.
 
-Der Upload über die Weboberfläche („Add file → Upload files“) geht auch.
-Dabei werden aber versteckte Dateien (`.gitignore`, `.dockerignore`) leicht
-übersehen, deshalb ist der Weg über Git besser.
+Nicht über „Add file → Upload files“ auf der Webseite hochladen: Dabei gehen
+versteckte Dateien (`.gitignore`, `.dockerignore`) leicht verloren.
 
-Nach dem Hochladen ist die Installationsadresse für Matthias:
+Danach lautet die Installation für Matthias:
 
 ```
-https://raw.githubusercontent.com/<OWNER>/etikettendrucker/main/install.sh
-https://github.com/<OWNER>/etikettendrucker.git
+https://raw.githubusercontent.com/DiegoChampagne/Etikettendrucker/main/install.sh
 ```
 
 ## 3. Änderungen vornehmen
@@ -79,7 +76,7 @@ braucht dann Lesezugriff, am einfachsten über einen **Fine-grained Personal
 Access Token** mit nur „Contents: Read-only“ für dieses eine Repository:
 
 ```sh
-bash install-etikettendrucker.sh https://<TOKEN>@github.com/<OWNER>/etikettendrucker.git
+bash install-etikettendrucker.sh https://<TOKEN>@github.com/DiegoChampagne/Etikettendrucker.git
 ```
 
 Das `install.sh` lädt man dann nicht per `wget` herunter, sondern kopiert es
@@ -89,8 +86,11 @@ funktionieren.
 
 ## Lizenz
 
-Der mitgelieferte DYMO-Treiber steht unter der GPL-2 (siehe
-`vendor/README-VENDOR.md`). Für den eigenen Programmcode ist noch keine Lizenz
-festgelegt. Ohne Lizenzdatei gilt: öffentlich einsehbar, aber nicht frei
-weiterverwendbar. Soll das Programm z. B. auch anderen Schulen offenstehen,
-kann man eine Lizenzdatei ergänzen (etwa MIT oder GPL).
+Das Repository wurde mit einer **MIT-Lizenz** angelegt; sie gilt für den
+eigenen Programmcode. Ausnahmen mit eigener Lizenz:
+
+- `vendor/dymo-lw5xx/`: DYMO-Treiber, GNU GPL Version 2 (siehe
+  `vendor/README-VENDOR.md`).
+- `static/fonts/`: Liberation Sans, SIL Open Font License.
+- `static/logo.png`: Schullogo der BS 06. Es fällt nicht unter die MIT-Lizenz,
+  die Rechte liegen bei der Schule.

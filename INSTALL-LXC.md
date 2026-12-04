@@ -37,12 +37,13 @@ Im Container als root:
 ```sh
 cd /root
 wget -O install-etikettendrucker.sh \
-  https://raw.githubusercontent.com/<OWNER>/etikettendrucker/main/install.sh
-bash install-etikettendrucker.sh https://github.com/<OWNER>/etikettendrucker.git
+  https://raw.githubusercontent.com/DiegoChampagne/Etikettendrucker/main/install.sh
+bash install-etikettendrucker.sh https://github.com/DiegoChampagne/Etikettendrucker.git
 ```
 
-`<OWNER>` ist der GitHub-Account bzw. die Organisation, unter der das
-Repository liegt (siehe `GITHUB.md`). Das Passwort für den Lehrpersonen-Modus
+Das Repository liegt unter https://github.com/DiegoChampagne/Etikettendrucker
+(siehe `GITHUB.md`). Die Adresse am Ende des zweiten Befehls darf auch
+weggelassen werden, das Skript kennt sie. Das Passwort für den Lehrpersonen-Modus
 lässt sich direkt mitgeben: `--passwort MEIN-PASSWORT`. Ohne diese Angabe wird
 bei der Erstinstallation ein zufälliges Passwort erzeugt und am Ende angezeigt.
 **Bitte notieren.**
